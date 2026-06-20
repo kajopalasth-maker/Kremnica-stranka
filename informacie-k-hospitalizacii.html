@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informácie k hospitalizácii – Psychiatrická nemocnica Profesora Matulaya Kremnica</title>
+<meta name="description" content="Informácie k hospitalizácii v Psychiatrickej nemocnici Profesora Matulaya Kremnica – čo si pripraviť a kde nájsť informačné letáky pre jednotlivé oddelenia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,440;9..144,520;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2A22;
+    --ink-soft:#48564C;
+    --forest:#2C4438;
+    --forest-dark:#1F332A;
+    --sage:#7E9484;
+    --sage-soft:#E4EAE0;
+    --paper:#F5F7F1;
+    --white:#FFFFFF;
+    --gold:#A9763A;
+    --gold-soft:#EFE0C7;
+    --line:#DCE3D6;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(31,42,34,.06), 0 14px 32px -16px rgba(31,42,34,.18);
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:560;
+    color:var(--forest-dark);
+    margin:0 0 .5em;
+    line-height:1.15;
+  }
+  p{margin:0 0 1em;}
+  a{color:var(--forest);}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+
+  .skip-link{
+    position:absolute; left:-999px; top:0;
+    background:var(--gold); color:#fff; padding:10px 16px; z-index:200;
+    border-radius:0 0 8px 0; font-weight:600; text-decoration:none;
+  }
+  .skip-link:focus{left:0;}
+
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:2px;
+    border-radius:4px;
+  }
+
+  /* ===== Top utility strip ===== */
+  .topbar{
+    background:var(--forest-dark);
+    color:#DCE7DE;
+    font-size:13.5px;
+  }
+  .topbar .wrap{
+    display:flex; gap:18px; align-items:center; justify-content:flex-end;
+    padding-top:7px; padding-bottom:7px; flex-wrap:wrap;
+  }
+  .topbar a{color:#EAF1EA; text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
+  .topbar a:hover{text-decoration:underline;}
+  .topbar svg{flex:none;}
+
+  /* ===== Header / Nav ===== */
+  header.site{
+    background:var(--forest);
+    position:sticky; top:0; z-index:100;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 20px;
+    gap:16px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    color:#fff; text-decoration:none;
+  }
+  .brand .mark{
+    width:40px;height:40px;border-radius:10px;background:var(--gold);
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .brand .mark svg{width:22px;height:22px;}
+  .brand-text{font-family:'Fraunces',serif; line-height:1.2;}
+  .brand-text .full{display:block; font-size:16.5px; font-weight:560;}
+  .brand-text .sub{display:block; font-size:12px; color:#C9D8CC; font-weight:400; letter-spacing:.02em;}
+
+  nav.primary{display:flex; align-items:center; gap:4px;}
+  nav.primary a{
+    color:#E7EFE8; text-decoration:none; font-size:15px; font-weight:500;
+    padding:10px 14px; border-radius:8px; white-space:nowrap;
+  }
+  nav.primary a:hover{background:rgba(255,255,255,.10);}
+  nav.primary a[aria-current="page"]{background:rgba(255,255,255,.16); color:#fff;}
+  nav.primary a.cta{
+    background:var(--gold); color:#fff; margin-left:6px;
+  }
+  nav.primary a.cta:hover{background:#96672F;}
+
+  .nav-toggle{
+    display:none; background:none; border:0; color:#fff; cursor:pointer;
+    padding:8px; border-radius:8px;
+  }
+  .nav-toggle:hover{background:rgba(255,255,255,.1);}
+
+  @media (max-width:880px){
+    nav.primary{
+      position:fixed; inset:64px 0 0 0; background:var(--forest-dark);
+      flex-direction:column; align-items:stretch; padding:10px 14px;
+      gap:2px; overflow-y:auto;
+      transform:translateY(-12px); opacity:0; visibility:hidden;
+      transition:opacity .18s ease, transform .18s ease, visibility .18s;
+    }
+    nav.primary.open{opacity:1; transform:translateY(0); visibility:visible;}
+    nav.primary a{padding:14px 12px; font-size:16.5px; border-bottom:1px solid rgba(255,255,255,.08);}
+    nav.primary a.cta{margin:10px 0 0; text-align:center;}
+    .nav-toggle{display:inline-flex;}
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg,#EEF2EA 0%, var(--paper) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(
+      to bottom, rgba(44,68,56,.05) 0px, rgba(44,68,56,.05) 1px,
+      transparent 1px, transparent 34px
+    );
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    display:grid; grid-template-columns:1.15fr .85fr; gap:48px;
+    align-items:start;
+    padding:56px 20px 64px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:14px;
+  }
+  .eyebrow::before{content:""; width:18px; height:2px; background:var(--gold); display:block;}
+  .hero h1{font-size:clamp(28px,4vw,40px); max-width:18ch;}
+  .hero .lede{font-size:17px; color:var(--ink-soft); max-width:46ch;}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px; border-radius:10px; text-decoration:none;
+    font-weight:600; font-size:15px; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--forest); color:#fff;}
+  .btn-primary:hover{background:var(--forest-dark);}
+  .btn-ghost{background:transparent; color:var(--forest); border-color:var(--sage);}
+  .btn-ghost:hover{background:var(--sage-soft);}
+
+  /* Visiting hours card */
+  .visit-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:26px 26px 22px; position:relative;
+  }
+  .visit-card .tag{
+    position:absolute; top:-13px; left:24px;
+    background:var(--gold); color:#fff; font-size:12px; font-weight:700;
+    letter-spacing:.04em; text-transform:uppercase; padding:5px 12px; border-radius:999px;
+  }
+  .visit-card h2{font-size:21px; margin-bottom:2px;}
+  .visit-card .effective{font-size:13px; color:var(--ink-soft); margin-bottom:16px; display:block;}
+  .visit-rows{list-style:none; margin:0 0 14px; padding:0; border-top:1px solid var(--line);}
+  .visit-rows li{
+    display:flex; justify-content:space-between; gap:10px;
+    padding:11px 0; border-bottom:1px solid var(--line); font-size:15px;
+  }
+  .visit-rows li span:first-child{color:var(--ink-soft);}
+  .visit-rows li span:last-child{font-weight:600; color:var(--forest-dark); text-align:right;}
+  .visit-note{
+    font-size:13px; color:var(--ink-soft); background:var(--sage-soft);
+    border-radius:8px; padding:10px 12px; margin-bottom:14px;
+  }
+  .visit-card .more{font-size:14px; font-weight:600; text-decoration:none;}
+
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr; padding:36px 20px 44px;}
+  }
+
+  /* ===== Simple page header (subpages) ===== */
+  .pagehead{
+    position:relative; overflow:hidden;
+    background:linear-gradient(180deg,#EEF2EA 0%, var(--paper) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .pagehead::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(
+      to bottom, rgba(44,68,56,.05) 0px, rgba(44,68,56,.05) 1px,
+      transparent 1px, transparent 34px
+    );
+    pointer-events:none;
+  }
+  .pagehead-inner{position:relative; padding:18px 20px 42px;}
+  .pagehead h1{font-size:clamp(26px,3.6vw,36px); max-width:30ch;}
+  .pagehead .lede{font-size:16.5px; color:var(--ink-soft); max-width:62ch;}
+
+  .breadcrumb{
+    position:relative; font-size:13.5px; color:var(--ink-soft);
+    padding:16px 0 0;
+  }
+  .breadcrumb a{color:var(--ink-soft); text-decoration:none;}
+  .breadcrumb a:hover{text-decoration:underline; color:var(--forest);}
+  .breadcrumb .sep{margin:0 6px; color:var(--sage);}
+  .breadcrumb .current{color:var(--ink); font-weight:600;}
+
+  /* ===== Quick info strip ===== */
+  .quickinfo{background:var(--white); border-bottom:1px solid var(--line);}
+  .quickinfo .wrap{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+  }
+  .qi-item{
+    display:flex; gap:14px; align-items:flex-start;
+    padding:22px 18px; border-right:1px solid var(--line);
+  }
+  .qi-item:last-child{border-right:0;}
+  .qi-item .ic{
+    flex:none; width:38px;height:38px; border-radius:9px; background:var(--sage-soft);
+    display:flex; align-items:center; justify-content:center; color:var(--forest);
+  }
+  .qi-item h3{font-size:13px; text-transform:uppercase; letter-spacing:.04em; margin:0 0 4px; color:var(--ink-soft); font-family:'Inter'; font-weight:700;}
+  .qi-item p{margin:0; font-size:15px; font-weight:500;}
+  .qi-item a{color:var(--ink); text-decoration:none;}
+  .qi-item a:hover{color:var(--forest);}
+
+  @media (max-width:760px){
+    .quickinfo .wrap{grid-template-columns:1fr;}
+    .qi-item{border-right:0; border-bottom:1px solid var(--line);}
+    .qi-item:last-child{border-bottom:0;}
+  }
+
+  /* ===== Section shells ===== */
+  section{padding:64px 0;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:20px; margin-bottom:30px; flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(24px,3vw,30px); margin:0;}
+  .section-head .see-all{font-size:14.5px; font-weight:600; text-decoration:none; white-space:nowrap;}
+  .section-sub{color:var(--ink-soft); max-width:58ch; margin-top:-18px; margin-bottom:30px;}
+
+  /* Departments grid */
+  .dept-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .dept-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; text-decoration:none; color:var(--ink); display:block;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .dept-card:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+  .dept-card h3{font-size:17.5px; margin-bottom:6px; color:var(--forest-dark);}
+  .dept-card p{font-size:14.5px; color:var(--ink-soft); margin-bottom:0;}
+  .dept-card .arrow{display:inline-flex; margin-top:12px; color:var(--gold); font-weight:600; font-size:13.5px; align-items:center; gap:5px;}
+
+  @media (max-width:880px){ .dept-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .dept-grid{grid-template-columns:1fr;} }
+
+  /* News */
+  .news-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  .news-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; display:flex; flex-direction:column; gap:8px;
+  }
+  .news-card .meta{font-size:12.5px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:var(--gold);}
+  .news-card h3{font-size:18px; margin:0 0 4px;}
+  .news-card p{font-size:14.5px; color:var(--ink-soft); margin:0;}
+  .news-card a.more{font-size:13.5px; font-weight:600; text-decoration:none; margin-top:4px;}
+
+  @media (max-width:760px){ .news-grid{grid-template-columns:1fr;} }
+
+  .news-foot{margin-top:24px; text-align:center;}
+  .news-foot a{display:inline-flex; align-items:center; gap:6px; font-weight:600; text-decoration:none;}
+
+  /* Donate/thanks banner */
+  .thanks{
+    background:var(--forest); color:#EAF1EA; border-radius:var(--radius);
+    padding:30px 28px; margin-top:8px;
+    display:flex; align-items:center; gap:20px; justify-content:space-between; flex-wrap:wrap;
+  }
+  .thanks p{margin:0; max-width:60ch; color:#DCE7DE; font-size:15px;}
+  .thanks h3{color:#fff; font-size:18px; margin:0 0 6px;}
+  .thanks .btn-ghost{color:#fff; border-color:rgba(255,255,255,.4);}
+  .thanks .btn-ghost:hover{background:rgba(255,255,255,.08);}
+
+  /* Contact section */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:34px;}
+  .contact-block h3{font-size:15px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-soft); font-family:'Inter'; font-weight:700; margin-bottom:10px;}
+  .contact-block address{font-style:normal; font-size:15px; line-height:1.7;}
+  .phonelist{list-style:none; margin:0; padding:0; font-size:14.5px;}
+  .phonelist li{display:flex; justify-content:space-between; gap:14px; padding:8px 0; border-bottom:1px solid var(--line);}
+  .phonelist li span:first-child{color:var(--ink-soft);}
+  .phonelist a{text-decoration:none; font-weight:600;}
+  @media (max-width:760px){ .contact-grid{grid-template-columns:1fr; gap:26px;} }
+
+  /* Document download cards */
+  .doc-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  .doc-card{
+    display:flex; gap:16px; align-items:flex-start;
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; text-decoration:none; color:var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .doc-card:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+  .doc-card .ic{
+    flex:none; width:42px; height:42px; border-radius:10px; background:var(--gold-soft);
+    display:flex; align-items:center; justify-content:center; color:var(--gold);
+  }
+  .doc-card h3{font-size:16.5px; margin:0 0 4px; color:var(--forest-dark);}
+  .doc-card p{font-size:13.8px; color:var(--ink-soft); margin:0 0 8px;}
+  .doc-card .dl{font-size:13.5px; font-weight:600; color:var(--gold); display:inline-flex; align-items:center; gap:5px;}
+
+  @media (max-width:760px){ .doc-grid{grid-template-columns:1fr;} }
+
+  .callout{
+    background:var(--sage-soft); border-radius:var(--radius); padding:18px 20px;
+    font-size:14.5px; color:var(--ink-soft); display:flex; gap:12px; align-items:flex-start;
+  }
+  .callout .ic{flex:none; color:var(--forest); margin-top:1px;}
+  .callout strong{color:var(--ink);}
+
+  .steps{list-style:none; margin:0; padding:0; counter-reset:step;}
+  .steps li{
+    counter-increment:step; display:flex; gap:16px; padding:18px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .steps li:last-child{border-bottom:0;}
+  .steps li::before{
+    content:counter(step); flex:none; width:32px; height:32px; border-radius:50%;
+    background:var(--forest); color:#fff; font-weight:700; font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .steps h3{font-size:16px; margin:0 0 4px;}
+  .steps p{font-size:14.5px; color:var(--ink-soft); margin:0;}
+
+  /* Archive (full news list) */
+  .year-jump{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:0;}
+  .year-jump a{
+    font-size:13.5px; font-weight:600; text-decoration:none; color:var(--forest);
+    background:var(--sage-soft); padding:7px 14px; border-radius:999px;
+  }
+  .year-jump a:hover{background:var(--gold-soft); color:var(--gold);}
+
+  .year-block{padding:46px 0; border-bottom:1px solid var(--line);}
+  .year-block:first-of-type{padding-top:30px;}
+  .year-block:last-of-type{border-bottom:0;}
+  .year-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px;}
+  .year-head h2{font-size:clamp(26px,3vw,32px); margin:0;}
+  .year-head .count{font-size:13.5px; color:var(--ink-soft); font-weight:500;}
+
+  .archive-list{margin-top:18px;}
+  .archive-item{
+    display:grid; grid-template-columns:128px 1fr; gap:22px;
+    padding:22px 0; border-bottom:1px solid var(--line);
+  }
+  .archive-item:first-child{padding-top:8px;}
+  .archive-item:last-child{border-bottom:0;}
+  .archive-date{
+    font-size:12.5px; font-weight:700; color:var(--gold); text-transform:uppercase;
+    letter-spacing:.03em; padding-top:3px; line-height:1.4;
+  }
+  .archive-item h3{font-size:17px; margin:0 0 6px; color:var(--forest-dark);}
+  .archive-item p{font-size:14.5px; color:var(--ink-soft); margin:0 0 6px;}
+  .archive-item a.more{font-size:13.5px; font-weight:600; text-decoration:none;}
+
+  @media (max-width:620px){
+    .archive-item{grid-template-columns:1fr; gap:4px;}
+  }
+  footer{background:var(--forest-dark); color:#CBD9CE; padding-top:50px;}
+  .footer-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:24px; padding-bottom:30px;}
+  .footer-col summary{
+    cursor:pointer; list-style:none; font-family:'Inter'; font-weight:700; font-size:14px;
+    color:#fff; letter-spacing:.02em; text-transform:uppercase;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:6px 0 14px; border-bottom:1px solid rgba(255,255,255,.14); margin-bottom:10px;
+  }
+  .footer-col summary::-webkit-details-marker{display:none;}
+  .footer-col summary::after{content:"+"; font-size:18px; color:#9DB2A2;}
+  .footer-col details[open] summary::after{content:"–";}
+  .footer-col ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px;}
+  .footer-col a{color:#C2D2C6; font-size:13.8px; text-decoration:none;}
+  .footer-col a:hover{color:#fff; text-decoration:underline;}
+
+  @media (max-width:880px){
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .footer-grid{grid-template-columns:1fr;}
+  }
+
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12);
+    padding:18px 0 26px; font-size:13px; color:#9DB2A2;
+    display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  }
+  .footer-bottom a{color:#9DB2A2;}
+
+  .back-to-top{
+    display:inline-flex; align-items:center; gap:6px; color:#9DB2A2; text-decoration:none; font-size:13px;
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Prejsť na obsah</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <a href="tel:+421456705111">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +421 45 6705 111
+    </a>
+    <a href="navstevne-hodiny.html">Návštevné hodiny</a>
+    <a href="informacie-k-hospitalizacii.html">Informácie k hospitalizácii</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="nav-row wrap">
+    <a class="brand" href="index.html">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1F332A" stroke-width="2"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.5 1.2 4.5 2.7C12 6.2 13.5 5 15.5 5 19 5 21.5 8.5 19.5 12.5 17 16.65 12 21 12 21z"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="full">PN Prof. Matulaya</span>
+        <span class="sub">Kremnica</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Otvoriť menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="primary" id="primaryNav" aria-label="Hlavná navigácia">
+      <a href="navstevne-hodiny.html">Návštevy</a>
+      <a href="informacie-k-hospitalizacii.html" aria-current="page">Hospitalizácia</a>
+      <a href="index.html#oddelenia">Oddelenia</a>
+      <a href="aktuality.html">Aktuality</a>
+      <a href="index.html#kontakt">Kontakt</a>
+      <a class="cta" href="tel:+421456705111">Volať: +421 45 6705 111</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap"><nav class="breadcrumb" aria-label="breadcrumb"><a href="index.html">Domov</a><span class="sep">/</span><span class="current">Informácie k hospitalizácii</span></nav></div>
+
+  <section class="pagehead">
+    <div class="wrap pagehead-inner">
+      <span class="eyebrow">Príprava na hospitalizáciu</span>
+      <h1>Informácie k hospitalizácii</h1>
+      <p class="lede">Každé oddelenie má vlastný informačný leták s podrobnosťami o priebehu hospitalizácie. Stiahnite si leták podľa oddelenia, na ktorom je pacient hospitalizovaný.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Informačné letáky podľa oddelenia</h2>
+      </div>
+
+      <div class="doc-grid">
+        <a class="doc-card" href="https://www.pnkca.sk/images/dokumenty/informacie_k_hospitalizacii_AO_2021.pdf">
+          <span class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <div>
+            <h3>Akútne oddelenie</h3>
+            <p>Informačný leták k hospitalizácii</p>
+            <span class="dl">Stiahnuť leták (PDF) ↓</span>
+          </div>
+        </a>
+
+        <a class="doc-card" href="https://www.pnkca.sk/images/dokumenty/informacie_k_hospitalizacii_DO2021.pdf">
+          <span class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <div>
+            <h3>Detské oddelenie</h3>
+            <p>Informačný leták k hospitalizácii</p>
+            <span class="dl">Stiahnuť leták (PDF) ↓</span>
+          </div>
+        </a>
+
+        <a class="doc-card" href="https://www.pnkca.sk/images/dokumenty/informacie_k_hospitalizacii_BO.pdf">
+          <span class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <div>
+            <h3>Chronické oddelenie</h3>
+            <p>Informačný leták k hospitalizácii</p>
+            <span class="dl">Stiahnuť leták (PDF) ↓</span>
+          </div>
+        </a>
+
+        <a class="doc-card" href="https://www.pnkca.sk/images/dokumenty/informacie_k_hospitalizacii_GO.pdf">
+          <span class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <div>
+            <h3>Gerontopsychiatrické oddelenie</h3>
+            <p>Informačný leták k hospitalizácii</p>
+            <span class="dl">Stiahnuť leták (PDF) ↓</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="callout" style="margin-top:22px;">
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </span>
+        <div>Pre <strong>Resocializačno-rehabilitačné oddelenie</strong> a <strong>Úsek klinickej psychológie</strong> nie je samostatný informačný leták k dispozícii – v prípade otázok kontaktujte priamo oddelenie alebo ústredňu nemocnice.</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Praktické informácie pred nástupom</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-block">
+          <h3>Adresa nemocnice</h3>
+          <address style="margin-bottom:24px; display:block;">
+            Psychiatrická nemocnica Profesora Matulaya Kremnica<br>
+            Československej armády 234/139<br>
+            967 01 Kremnica
+          </address>
+
+          <h3>Posielanie peňazí pacientom</h3>
+          <p>Poštovou poukážkou alebo na účet, s uvedením mena pacienta a oddelenia:</p>
+          <div style="background:var(--sage-soft); border-radius:10px; padding:14px 16px; font-weight:600; letter-spacing:.01em; font-size:15px;">
+            SK42 0200 0000 3500 1363 7422
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <h3>Návštevné hodiny</h3>
+          <p>Pondelok – piatok 14:30 – 17:00<br>Sobota, nedeľa, sviatky 13:00 – 17:00</p>
+          <p style="margin-bottom:20px;"><a href="navstevne-hodiny.html">Podrobný harmonogram návštev →</a></p>
+
+          <h3>Otázky pred nástupom?</h3>
+          <p>Kontaktujte ústredňu nemocnice.</p>
+          <a class="btn btn-primary" href="tel:+421456705111">Zavolať: +421 45 6705 111</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <details open>
+          <summary>Oddelenia</summary>
+          <ul>
+            <li><a href="https://www.pnkca.sk/index.php/akutne-oddelenie">Akútne oddelenie</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/chronicke-oddelenie">Chronické oddelenie</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/detske-oddelenie">Detské oddelenie</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/gerontopsychiatricke-oddelenie">Gerontopsychiatrické oddelenie</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/resocializacno-rehabilitacne-oddelenie">Resocializačno-rehabilitačné odd.</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/usek-klinickej-psychologie">Úsek klinickej psychológie</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="footer-col">
+        <details>
+          <summary>Zverejňovanie údajov</summary>
+          <ul>
+            <li><a href="https://www.pnkca.sk/index.php/pristup-k-informaciam">Prístup k informáciám</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/vypis-z-registra-partnerov-verejneho-sektora">Register partnerov verejného sektora</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/spravy-o-cinnosti-a-financnom-hospodareni">Správy o činnosti a hospodárení</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/zmluvy-2018-a">Centrálny register zmlúv</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/zverejnovanie-faktury-2">Faktúry</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/zverejnovanie-objednavky">Objednávky</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/vnutorne-poriadky">Vnútorné poriadky</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/meranie-emisii">Meranie emisií</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/zoznam-a-cennik-vykonov">Zoznam a cenník výkonov</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/verejny-prislub">Verejný prísľub</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/oznamovanie-protispolocenskej-cinnosti">Oznamovanie protispoločenskej činnosti</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/linky">Linky</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="footer-col">
+        <details>
+          <summary>Verejné obstarávanie</summary>
+          <ul>
+            <li><a href="https://www.pnkca.sk/index.php/profil-verejneho-obstaravatela">Profil verejného obstarávateľa</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/zakazky-s-nizkou-hodnotou">Zákazky s nízkou hodnotou</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/zakazky-pola-9-ods-9">Zákazky podľa §9 ods. 9</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/podprahove-zakazky">Podprahové zákazky</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/podlimitne-zakazky">Podlimitné zákazky</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/nadlimitne-zakazky">Nadlimitné zákazky</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/podlimitna-koncesia">Podlimitná koncesia</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="footer-col">
+        <details>
+          <summary>Majetok štátu</summary>
+          <ul>
+            <li><a href="https://www.pnkca.sk/index.php/ponukove-konanie">Ponukové konanie</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/najom">Nájom</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/vypozicka">Výpožička</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/predaj">Predaj</a></li>
+            <li><a href="https://www.ropk.sk">www.ropk.sk</a></li>
+            <li><a href="https://www.majetokstatu.sk">www.majetokstatu.sk</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="footer-col">
+        <details>
+          <summary>O nás</summary>
+          <ul>
+            <li><a href="https://www.pnkca.sk/index.php/kontakt">Kontakt</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/prijimanie-zasielok">Prijímanie zásielok</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/ochranba-osobnych-udajov-gdpr">Ochrana osobných údajov (GDPR)</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/ponuka-prace">Ponuka práce</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/historia">História</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/sucasnost">Súčasnosť</a></li>
+            <li><a href="https://www.pnkca.sk/index.php/politika-kvality">Systém manažérstva kvality</a></li>
+          </ul>
+        </details>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Psychiatrická nemocnica Prof. Matulaya v Kremnici · IČO 00 606 987</span>
+      <a class="back-to-top" href="#main">Späť hore ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('primaryNav');
+
+  function closeNav(){
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+  }
+  function openNav(){
+    nav.classList.add('open');
+    toggle.setAttribute('aria-expanded','true');
+  }
+
+  toggle.addEventListener('click', () => {
+    const isOpen = nav.classList.contains('open');
+    isOpen ? closeNav() : openNav();
+  });
+
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') closeNav();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+      closeNav();
+    }
+  });
+</script>
+
+</body>
+</html>
